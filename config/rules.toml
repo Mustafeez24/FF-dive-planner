@@ -1,0 +1,141 @@
+# FlyingFish dive operations rules, taken from "Dive Operations Standard Operating Procedures" (3 pages).
+# Section numbers refer to that SOP. Anything the SOP does not state is marked confirmed = false
+# and is printed at the top of every generated plan until the CEO confirms it.
+
+[batches]
+max_batches = 4                            # SOP 2 Four-Batch Daily Cap
+# Batches 1..site_a_batches run at Site A, the rest at Site B (SOP 2 Sequential Site Flow).
+# 2 is the only split that allows OW in batches 1 and 3 with Dive 1 at A and Dive 2 at B.
+site_a_batches = 2
+double_dive_min_gap_batches = 1            # SOP 2 No Back-to-Back Double Dives, SOP 6
+ow_preferred_batches = [1, 3]              # SOP 2 Course Priority
+boat_capacity_per_batch = 0                # not in SOP; 0 = not enforced
+
+[supervision]
+dm_tail_fun_group_size = 3                 # SOP 1 Strict Supervision Ratios, SOP 6
+# "always": every group of 3 Fun Divers gets a tail (SOP 6 table).
+# "conditional": only mixed experience or rental gear (SOP 1 wording).
+dm_tail_mode = "always"
+tail_roles = ["DIVEMASTER", "FUN_DIVE_STAFF"]   # SOP 1 Role Boundaries
+
+[breaks]
+ow_instructor_break_batches_before_dsd = 1      # SOP 1 Mandatory Instructor Breaks
+
+[workload]
+target_underwater_minutes = 120            # SOP 1 Workload Parity
+treat_target_as_cap = true                 # SOP says "target"; cap use is unconfirmed
+applies_to_dive_staff = true               # SOP says "per instructor"; DM use is unconfirmed
+
+[grouping]
+ow_group_by_course_day = true              # not in SOP; keeps OW day-1 and day-2 students apart
+
+[cylinders]
+max_depth_m = 10                           # SOP 3 10m Profile
+surface_reserve_bar = 50                   # SOP 3, SOP 6
+dsd_2x20_reuse_min_bar = 110               # SOP 3 Cylinder Optimization
+instructor_reuse_min_bar = 120             # SOP 3 Instructor Cylinders
+certified_guest_reuse_min_bar = 130        # SOP 3 Multi-Dive Certified Guests
+emergency_spares = 3                       # SOP 3 Rack Segregation, SOP 6
+
+# Regular staff. The SOP does not name staff; roles below are not yet confirmed by the CEO.
+[[staff]]
+name = "Abhinav"
+role = "INSTRUCTOR"
+role_confirmed = false
+low_air_consumption = false
+
+[[staff]]
+name = "Jake"
+role = "INSTRUCTOR"
+role_confirmed = false
+low_air_consumption = false
+
+# leader_roles: who may lead the group (SOP 1 Role Boundaries).
+# max_divers_per_leader: SOP 1 ratios (OW/Fun 1:3, DSD 1:1).
+[activities.OW]
+label = "Open Water course"
+allowed_dives = [1, 2]
+dives = 2
+minutes_per_dive = 45
+duration_confirmed = false
+leader_roles = ["INSTRUCTOR"]
+max_divers_per_leader = 3
+certified = false
+dsd = false
+dedicated_gear = true
+dm_tail_applies = false
+one_cylinder_for_all_dives = false
+
+[activities.FUN]
+label = "Fun Dive"
+allowed_dives = [1, 2]
+dives = 2
+minutes_per_dive = 45
+duration_confirmed = false
+leader_roles = ["INSTRUCTOR", "DIVEMASTER", "FUN_DIVE_STAFF"]
+max_divers_per_leader = 3
+certified = true
+dsd = false
+dedicated_gear = true
+dm_tail_applies = true
+one_cylinder_for_all_dives = false
+
+[activities.DSD_1x40]
+label = "Discover Scuba, 1 x 40 min"
+allowed_dives = [1]
+dives = 1
+minutes_per_dive = 40
+duration_confirmed = true
+leader_roles = ["INSTRUCTOR"]
+max_divers_per_leader = 1
+certified = false
+dsd = true
+dedicated_gear = false
+dm_tail_applies = false
+one_cylinder_for_all_dives = false
+
+[activities.DSD_2x20]
+label = "Discover Scuba, 2 x 20 min"
+allowed_dives = [2]
+dives = 2
+minutes_per_dive = 20
+duration_confirmed = true
+leader_roles = ["INSTRUCTOR"]
+max_divers_per_leader = 1
+certified = false
+dsd = true
+dedicated_gear = false
+dm_tail_applies = false
+one_cylinder_for_all_dives = true          # SOP 3: 1 cylinder across both dives if >110 bar
+
+[[assumptions]]
+text = "OW and Fun Dive duration per dive (45 min used). The SOP only implies 40-minute dives for certified guests in its cylinder rules."
+confirmed = false
+
+[[assumptions]]
+text = "Abhinav and Jake are both Instructors, available for all 4 batches."
+confirmed = false
+
+[[assumptions]]
+text = "Divemaster tail is added to every group of 3 Fun Divers (SOP 6 table), not only mixed-experience or rental-gear groups (SOP 1)."
+confirmed = false
+
+[[assumptions]]
+text = "The 120 underwater minutes target is treated as a daily cap for every in-water staff member, Divemasters included."
+confirmed = false
+
+[[assumptions]]
+text = "An instructor never takes a DSD in the batch right after any of their OW batches (strict reading of SOP 1 Mandatory Instructor Breaks)."
+confirmed = false
+
+[[assumptions]]
+text = "OW students on different course days, and OW students and Fun Divers, are not mixed in one group."
+confirmed = false
+
+[[assumptions]]
+text = "Boat capacity per batch is unknown and not enforced."
+confirmed = false
+
+[[assumptions]]
+text = "Freelancers are added as needed; freelancer selection rules are not yet defined."
+confirmed = false
