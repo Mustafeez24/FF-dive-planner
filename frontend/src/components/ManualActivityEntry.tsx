@@ -3,6 +3,7 @@
 import { Plus, Search, Trash2, ChevronDown, AlertTriangle } from "lucide-react";
 import { type ChangeEvent, useId, useMemo, useRef, useState } from "react";
 import { useAppState } from "@/context/AppState";
+import { API_BASE } from "@/lib/api";
 import { useApi } from "@/lib/hooks";
 import type { ActivityConfig, ActivityCatalogue, ManualEntryRow } from "@/lib/types";
 import { Alert, Button, cx } from "./ui";
@@ -125,7 +126,10 @@ function ManualActivityRow({
 
 export function ManualActivityEntry({ manualEntries = [], disabled = false }: { manualEntries?: ManualEntryRow[]; disabled?: boolean }) {
   const { setManualEntries } = useAppState();
-  const catalogue = useApi<ActivityCatalogue>(() => fetch("/api/activities/catalogue").then(r => r.json()));
+  const catalogue = useApi<ActivityCatalogue>(() => fetch(`${API_BASE}/api/activities/catalogue`).then(async (r) => {
+    if (!r.ok) throw new Error(`Activity catalogue request failed (${r.status})`);
+    return r.json();
+  }));
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [rows, setRows] = useState<ManualEntryRow[]>(() => manualEntries.length > 0 ? manualEntries : [{ id: "1", activityCode: "", guestCount: 1 }]);
