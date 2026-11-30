@@ -6,7 +6,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def _origins() -> list[str]:
-    raw = os.environ.get("FF_CORS_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000")
+    raw = os.environ.get("FF_CORS_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000,https://ff-dive-planner-frontend.onrender.com")
     return [o.strip() for o in raw.split(",") if o.strip()]
 
 
