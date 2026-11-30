@@ -1,12 +1,12 @@
-booking_id,guest_name,date,activity,dives,minutes_per_dive,course_day,amount,notes
-B1001,Priya Sharma,2026-11-30,OW,2,,2,18000,OW dives 3 and 4
-B1001,Rahul Sharma,2026-11-30,OW,2,,2,18000,OW dives 3 and 4
-B1002,Emma Lewis,2026-11-30,OW,2,,1,18000,OW dives 1 and 2
-B1003,Arjun Mehta,2026-11-30,FUN,2,,,7000,
-B1003,Kavya Mehta,2026-11-30,FUN,2,,,7000,
-B1004,Tom Becker,2026-11-30,FUN,1,,,4000,single fun dive
-B1005,Sneha Iyer,2026-11-30,DSD_1x40,,,,5500,
-B1006,Vikram Rao,2026-11-30,DSD_2x20,,,,6500,
-B1006,Anita Rao,2026-11-30,DSD_2x20,,,,6500,
-B1007,Liam O'Connor,2026-11-30,DSD_1x40,,,,,pays on arrival
-B1008,Meera Nair,2026-12-01,FUN,2,,,7000,next day - should be ignored
+booking_id,guest_name,date,activity,dives,minutes_per_dive,course_day,amount,notes,email,phone
+B1001,Test Guest 01,2026-11-30,OW,2,,2,18000,OW dives 3 and 4,guest01@example.com,
+B1001,Test Guest 02,2026-11-30,OW,2,,2,18000,OW dives 3 and 4,,
+B1002,Test Guest 03,2026-11-30,OW,2,,1,18000,OW dives 1 and 2,guest03@example.com,
+B1003,Test Guest 04,2026-11-30,FUN,2,,,7000,,,
+B1003,Test Guest 05,2026-11-30,FUN,2,,,7000,,,
+B1004,Test Guest 06,2026-11-30,FUN,1,,,4000,single fun dive,,
+B1005,Test Guest 07,2026-11-30,DSD_1x40,,,,5500,,,
+B1006,Test Guest 08,2026-11-30,DSD_2x20,,,,6500,,,+910000000008
+B1006,Test Guest 09,2026-11-30,DSD_2x20,,,,6500,,,
+B1007,Test Guest 10,2026-11-30,DSD_1x40,,,,,pays on arrival,,
+B1008,Test Guest 11,2026-12-01,FUN,2,,,7000,next day - should be ignored,,

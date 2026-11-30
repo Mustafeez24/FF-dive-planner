@@ -1,0 +1,1969 @@
+{
+  "components": {
+    "schemas": {
+      "ActivityBreakdown": {
+        "properties": {
+          "activity_code": {
+            "title": "Activity Code",
+            "type": "string"
+          },
+          "activity_label": {
+            "title": "Activity Label",
+            "type": "string"
+          },
+          "dives": {
+            "title": "Dives",
+            "type": "integer"
+          },
+          "duration_confirmed": {
+            "title": "Duration Confirmed",
+            "type": "boolean"
+          },
+          "guest_minutes": {
+            "title": "Guest Minutes",
+            "type": "integer"
+          },
+          "guests": {
+            "title": "Guests",
+            "type": "integer"
+          },
+          "minutes_per_dive": {
+            "title": "Minutes Per Dive",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "activity_code",
+          "activity_label",
+          "guests",
+          "dives",
+          "minutes_per_dive",
+          "duration_confirmed",
+          "guest_minutes"
+        ],
+        "title": "ActivityBreakdown",
+        "type": "object"
+      },
+      "ActivityCatalogue": {
+        "properties": {
+          "activities": {
+            "items": {
+              "$ref": "#/components/schemas/ActivityConfig"
+            },
+            "title": "Activities",
+            "type": "array"
+          },
+          "categories": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Categories",
+            "type": "array"
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "version",
+          "source",
+          "activities",
+          "categories"
+        ],
+        "title": "ActivityCatalogue",
+        "type": "object"
+      },
+      "ActivityConfig": {
+        "properties": {
+          "agency": {
+            "title": "Agency",
+            "type": "string"
+          },
+          "category": {
+            "title": "Category",
+            "type": "string"
+          },
+          "certification": {
+            "title": "Certification",
+            "type": "boolean"
+          },
+          "classification": {
+            "title": "Classification",
+            "type": "string"
+          },
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "configuration_status": {
+            "title": "Configuration Status",
+            "type": "string"
+          },
+          "course_days": {
+            "title": "Course Days",
+            "type": "integer"
+          },
+          "course_stage": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Course Stage"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "dive_duration_minutes": {
+            "title": "Dive Duration Minutes",
+            "type": "integer"
+          },
+          "divemaster_required": {
+            "title": "Divemaster Required",
+            "type": "boolean"
+          },
+          "duration_hours": {
+            "title": "Duration Hours",
+            "type": "number"
+          },
+          "fun_dive_staff_required": {
+            "title": "Fun Dive Staff Required",
+            "type": "boolean"
+          },
+          "guests_per_booking": {
+            "title": "Guests Per Booking",
+            "type": "integer"
+          },
+          "instructor_required": {
+            "title": "Instructor Required",
+            "type": "boolean"
+          },
+          "max_depth_m": {
+            "title": "Max Depth M",
+            "type": "integer"
+          },
+          "min_age": {
+            "title": "Min Age",
+            "type": "integer"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "notes": {
+            "title": "Notes",
+            "type": "string"
+          },
+          "number_of_dives": {
+            "title": "Number Of Dives",
+            "type": "integer"
+          },
+          "planner_participation": {
+            "title": "Planner Participation",
+            "type": "boolean"
+          },
+          "price_inr": {
+            "title": "Price Inr",
+            "type": "integer"
+          },
+          "requires_boat": {
+            "title": "Requires Boat",
+            "type": "boolean"
+          },
+          "source_url": {
+            "title": "Source Url",
+            "type": "string"
+          },
+          "swim_test_required": {
+            "title": "Swim Test Required",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "code",
+          "name",
+          "category",
+          "description",
+          "guests_per_booking",
+          "dive_duration_minutes",
+          "number_of_dives",
+          "course_days",
+          "course_stage",
+          "instructor_required",
+          "divemaster_required",
+          "fun_dive_staff_required",
+          "classification",
+          "requires_boat",
+          "planner_participation",
+          "configuration_status",
+          "source_url",
+          "price_inr",
+          "duration_hours",
+          "max_depth_m",
+          "min_age",
+          "swim_test_required",
+          "certification",
+          "agency",
+          "notes"
+        ],
+        "title": "ActivityConfig",
+        "type": "object"
+      },
+      "ActivityRule": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "dives": {
+            "title": "Dives",
+            "type": "integer"
+          },
+          "duration_confirmed": {
+            "title": "Duration Confirmed",
+            "type": "boolean"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "leader_roles": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Leader Roles",
+            "type": "array"
+          },
+          "max_divers_per_leader": {
+            "title": "Max Divers Per Leader",
+            "type": "integer"
+          },
+          "minutes_per_dive": {
+            "title": "Minutes Per Dive",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "code",
+          "label",
+          "dives",
+          "minutes_per_dive",
+          "max_divers_per_leader",
+          "duration_confirmed",
+          "leader_roles"
+        ],
+        "title": "ActivityRule",
+        "type": "object"
+      },
+      "Batch": {
+        "properties": {
+          "groups": {
+            "items": {
+              "$ref": "#/components/schemas/GroupInBatch"
+            },
+            "title": "Groups",
+            "type": "array"
+          },
+          "guest_count": {
+            "title": "Guest Count",
+            "type": "integer"
+          },
+          "number": {
+            "title": "Number",
+            "type": "integer"
+          },
+          "site": {
+            "title": "Site",
+            "type": "string"
+          },
+          "staff_in_water": {
+            "title": "Staff In Water",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "number",
+          "site",
+          "groups",
+          "guest_count",
+          "staff_in_water"
+        ],
+        "title": "Batch",
+        "type": "object"
+      },
+      "BatchLogistics": {
+        "properties": {
+          "batch": {
+            "title": "Batch",
+            "type": "integer"
+          },
+          "cylinders": {
+            "title": "Cylinders",
+            "type": "integer"
+          },
+          "guest_cylinders": {
+            "title": "Guest Cylinders",
+            "type": "integer"
+          },
+          "guests": {
+            "title": "Guests",
+            "type": "integer"
+          },
+          "reuse_dependent": {
+            "title": "Reuse Dependent",
+            "type": "integer"
+          },
+          "site": {
+            "title": "Site",
+            "type": "string"
+          },
+          "staff_cylinders": {
+            "title": "Staff Cylinders",
+            "type": "integer"
+          },
+          "staff_in_water": {
+            "title": "Staff In Water",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "batch",
+          "site",
+          "guests",
+          "staff_in_water",
+          "guest_cylinders",
+          "staff_cylinders",
+          "reuse_dependent",
+          "cylinders"
+        ],
+        "title": "BatchLogistics",
+        "type": "object"
+      },
+      "Body_generate_api_plans_generate_post": {
+        "properties": {
+          "dive_date": {
+            "title": "Dive Date",
+            "type": "string"
+          },
+          "file": {
+            "anyOf": [
+              {
+                "format": "binary",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "File"
+          },
+          "manual_entries": {
+            "default": "[]",
+            "title": "Manual Entries",
+            "type": "string"
+          },
+          "source": {
+            "default": "upload",
+            "title": "Source",
+            "type": "string"
+          },
+          "staff_ids": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Staff Ids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "dive_date"
+        ],
+        "title": "Body_generate_api_plans_generate_post",
+        "type": "object"
+      },
+      "Body_preview_api_bookings_preview_post": {
+        "properties": {
+          "dive_date": {
+            "title": "Dive Date",
+            "type": "string"
+          },
+          "file": {
+            "anyOf": [
+              {
+                "format": "binary",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "File"
+          },
+          "source": {
+            "default": "upload",
+            "title": "Source",
+            "type": "string"
+          }
+        },
+        "required": [
+          "dive_date"
+        ],
+        "title": "Body_preview_api_bookings_preview_post",
+        "type": "object"
+      },
+      "BookingPreview": {
+        "properties": {
+          "can_generate": {
+            "title": "Can Generate",
+            "type": "boolean"
+          },
+          "columns": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Columns",
+            "type": "array"
+          },
+          "dates_found": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Dates Found",
+            "type": "array"
+          },
+          "dive_date": {
+            "format": "date",
+            "title": "Dive Date",
+            "type": "string"
+          },
+          "file_name": {
+            "title": "File Name",
+            "type": "string"
+          },
+          "file_problems": {
+            "items": {
+              "type": "string"
+            },
+            "title": "File Problems",
+            "type": "array"
+          },
+          "missing_required_columns": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Missing Required Columns",
+            "type": "array"
+          },
+          "optional_columns": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Optional Columns",
+            "type": "array"
+          },
+          "required_columns": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Required Columns",
+            "type": "array"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/BookingRow"
+            },
+            "title": "Rows",
+            "type": "array"
+          },
+          "summary": {
+            "$ref": "#/components/schemas/PreviewSummary"
+          }
+        },
+        "required": [
+          "file_name",
+          "dive_date",
+          "columns",
+          "required_columns",
+          "optional_columns",
+          "missing_required_columns",
+          "file_problems",
+          "dates_found",
+          "rows",
+          "summary",
+          "can_generate"
+        ],
+        "title": "BookingPreview",
+        "type": "object"
+      },
+      "BookingRow": {
+        "properties": {
+          "activity": {
+            "title": "Activity",
+            "type": "string"
+          },
+          "amount": {
+            "title": "Amount",
+            "type": "string"
+          },
+          "booking_id": {
+            "title": "Booking Id",
+            "type": "string"
+          },
+          "course_day": {
+            "title": "Course Day",
+            "type": "string"
+          },
+          "date": {
+            "title": "Date",
+            "type": "string"
+          },
+          "dives": {
+            "title": "Dives",
+            "type": "string"
+          },
+          "experience": {
+            "title": "Experience",
+            "type": "string"
+          },
+          "guest_name": {
+            "title": "Guest Name",
+            "type": "string"
+          },
+          "line": {
+            "title": "Line",
+            "type": "integer"
+          },
+          "minutes_per_dive": {
+            "title": "Minutes Per Dive",
+            "type": "string"
+          },
+          "missing_amount": {
+            "title": "Missing Amount",
+            "type": "boolean"
+          },
+          "notes": {
+            "title": "Notes",
+            "type": "string"
+          },
+          "problems": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Problems",
+            "type": "array"
+          },
+          "rental_gear": {
+            "title": "Rental Gear",
+            "type": "string"
+          },
+          "self_geared": {
+            "title": "Self Geared",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "valid",
+              "invalid",
+              "other_date"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "line",
+          "booking_id",
+          "guest_name",
+          "date",
+          "activity",
+          "dives",
+          "minutes_per_dive",
+          "course_day",
+          "amount",
+          "notes",
+          "experience",
+          "rental_gear",
+          "self_geared",
+          "status",
+          "problems",
+          "missing_amount"
+        ],
+        "title": "BookingRow",
+        "type": "object"
+      },
+      "GroupInBatch": {
+        "properties": {
+          "activity_code": {
+            "title": "Activity Code",
+            "type": "string"
+          },
+          "activity_label": {
+            "title": "Activity Label",
+            "type": "string"
+          },
+          "dive_number": {
+            "title": "Dive Number",
+            "type": "integer"
+          },
+          "group_id": {
+            "title": "Group Id",
+            "type": "string"
+          },
+          "guest_count": {
+            "title": "Guest Count",
+            "type": "integer"
+          },
+          "guests": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Guests",
+            "type": "array"
+          },
+          "leader": {
+            "title": "Leader",
+            "type": "string"
+          },
+          "minutes": {
+            "title": "Minutes",
+            "type": "integer"
+          },
+          "tail": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tail"
+          },
+          "total_dives": {
+            "title": "Total Dives",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "group_id",
+          "activity_code",
+          "activity_label",
+          "dive_number",
+          "total_dives",
+          "guests",
+          "guest_count",
+          "leader",
+          "tail",
+          "minutes"
+        ],
+        "title": "GroupInBatch",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "Health": {
+        "properties": {
+          "service": {
+            "title": "Service",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "service"
+        ],
+        "title": "Health",
+        "type": "object"
+      },
+      "Logistics": {
+        "properties": {
+          "batches": {
+            "items": {
+              "$ref": "#/components/schemas/BatchLogistics"
+            },
+            "title": "Batches",
+            "type": "array"
+          },
+          "contingency_cylinders": {
+            "title": "Contingency Cylinders",
+            "type": "integer"
+          },
+          "dedicated_gear_sets": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Dedicated Gear Sets",
+            "type": "array"
+          },
+          "dsd_sanitisations": {
+            "title": "Dsd Sanitisations",
+            "type": "integer"
+          },
+          "dsd_shared_pool_size": {
+            "title": "Dsd Shared Pool Size",
+            "type": "integer"
+          },
+          "emergency_spares": {
+            "title": "Emergency Spares",
+            "type": "integer"
+          },
+          "full_cylinders_needed": {
+            "title": "Full Cylinders Needed",
+            "type": "integer"
+          },
+          "guest_cylinders": {
+            "title": "Guest Cylinders",
+            "type": "integer"
+          },
+          "possible_savings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Possible Savings",
+            "type": "array"
+          },
+          "reuse_thresholds": {
+            "$ref": "#/components/schemas/ReuseThresholds"
+          },
+          "routine_cylinders": {
+            "title": "Routine Cylinders",
+            "type": "integer"
+          },
+          "self_geared": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Self Geared",
+            "type": "array"
+          },
+          "spare_weight_belts": {
+            "title": "Spare Weight Belts",
+            "type": "integer"
+          },
+          "staff_cylinders": {
+            "title": "Staff Cylinders",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "batches",
+          "guest_cylinders",
+          "staff_cylinders",
+          "routine_cylinders",
+          "emergency_spares",
+          "full_cylinders_needed",
+          "contingency_cylinders",
+          "possible_savings",
+          "reuse_thresholds",
+          "dedicated_gear_sets",
+          "dsd_shared_pool_size",
+          "dsd_sanitisations",
+          "self_geared",
+          "spare_weight_belts"
+        ],
+        "title": "Logistics",
+        "type": "object"
+      },
+      "PlanList": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/PlanListItem"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "total"
+        ],
+        "title": "PlanList",
+        "type": "object"
+      },
+      "PlanListItem": {
+        "properties": {
+          "approved": {
+            "title": "Approved",
+            "type": "boolean"
+          },
+          "batches_used": {
+            "title": "Batches Used",
+            "type": "integer"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "dive_date": {
+            "format": "date",
+            "title": "Dive Date",
+            "type": "string"
+          },
+          "freelancers_required": {
+            "title": "Freelancers Required",
+            "type": "integer"
+          },
+          "guests_not_scheduled": {
+            "title": "Guests Not Scheduled",
+            "type": "integer"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "source": {
+            "enum": [
+              "upload",
+              "sample",
+              "manual"
+            ],
+            "title": "Source",
+            "type": "string"
+          },
+          "source_name": {
+            "title": "Source Name",
+            "type": "string"
+          },
+          "total_guests": {
+            "title": "Total Guests",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "created_at",
+          "dive_date",
+          "source",
+          "source_name",
+          "approved",
+          "total_guests",
+          "batches_used",
+          "freelancers_required",
+          "guests_not_scheduled"
+        ],
+        "title": "PlanListItem",
+        "type": "object"
+      },
+      "PlanOut": {
+        "properties": {
+          "activities": {
+            "items": {
+              "$ref": "#/components/schemas/ActivityBreakdown"
+            },
+            "title": "Activities",
+            "type": "array"
+          },
+          "approved": {
+            "title": "Approved",
+            "type": "boolean"
+          },
+          "batches": {
+            "items": {
+              "$ref": "#/components/schemas/Batch"
+            },
+            "title": "Batches",
+            "type": "array"
+          },
+          "booking_problems": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Booking Problems",
+            "type": "array"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "dive_date": {
+            "format": "date",
+            "title": "Dive Date",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "logistics": {
+            "$ref": "#/components/schemas/Logistics"
+          },
+          "report_formats": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Report Formats",
+            "type": "array"
+          },
+          "safety_checklist": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Safety Checklist",
+            "type": "array"
+          },
+          "source": {
+            "enum": [
+              "upload",
+              "sample",
+              "manual"
+            ],
+            "title": "Source",
+            "type": "string"
+          },
+          "source_name": {
+            "title": "Source Name",
+            "type": "string"
+          },
+          "staff": {
+            "items": {
+              "$ref": "#/components/schemas/StaffAssignment"
+            },
+            "title": "Staff",
+            "type": "array"
+          },
+          "summary": {
+            "$ref": "#/components/schemas/PlanSummary"
+          },
+          "unconfirmed": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Unconfirmed",
+            "type": "array"
+          },
+          "unscheduled": {
+            "items": {
+              "$ref": "#/components/schemas/Unscheduled"
+            },
+            "title": "Unscheduled",
+            "type": "array"
+          },
+          "validation": {
+            "$ref": "#/components/schemas/Validation"
+          }
+        },
+        "required": [
+          "id",
+          "created_at",
+          "dive_date",
+          "source",
+          "source_name",
+          "approved",
+          "summary",
+          "activities",
+          "batches",
+          "unscheduled",
+          "staff",
+          "validation",
+          "logistics",
+          "safety_checklist",
+          "booking_problems",
+          "unconfirmed",
+          "report_formats"
+        ],
+        "title": "PlanOut",
+        "type": "object"
+      },
+      "PlanSummary": {
+        "properties": {
+          "batches_used": {
+            "title": "Batches Used",
+            "type": "integer"
+          },
+          "divemasters_required": {
+            "title": "Divemasters Required",
+            "type": "integer"
+          },
+          "freelance_divemasters": {
+            "title": "Freelance Divemasters",
+            "type": "integer"
+          },
+          "freelance_instructors": {
+            "title": "Freelance Instructors",
+            "type": "integer"
+          },
+          "freelancers_required": {
+            "title": "Freelancers Required",
+            "type": "integer"
+          },
+          "fun_dive_staff_required": {
+            "title": "Fun Dive Staff Required",
+            "type": "integer"
+          },
+          "guests_not_scheduled": {
+            "title": "Guests Not Scheduled",
+            "type": "integer"
+          },
+          "instructors_required": {
+            "title": "Instructors Required",
+            "type": "integer"
+          },
+          "max_batches": {
+            "title": "Max Batches",
+            "type": "integer"
+          },
+          "total_bookings": {
+            "title": "Total Bookings",
+            "type": "integer"
+          },
+          "total_guests": {
+            "title": "Total Guests",
+            "type": "integer"
+          },
+          "total_underwater_minutes": {
+            "title": "Total Underwater Minutes",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "total_bookings",
+          "total_guests",
+          "total_underwater_minutes",
+          "batches_used",
+          "max_batches",
+          "instructors_required",
+          "divemasters_required",
+          "fun_dive_staff_required",
+          "freelancers_required",
+          "freelance_instructors",
+          "freelance_divemasters",
+          "guests_not_scheduled"
+        ],
+        "title": "PlanSummary",
+        "type": "object"
+      },
+      "PreviewSummary": {
+        "properties": {
+          "bookings_for_date": {
+            "title": "Bookings For Date",
+            "type": "integer"
+          },
+          "guests_for_date": {
+            "title": "Guests For Date",
+            "type": "integer"
+          },
+          "invalid": {
+            "title": "Invalid",
+            "type": "integer"
+          },
+          "other_dates": {
+            "title": "Other Dates",
+            "type": "integer"
+          },
+          "total_rows": {
+            "title": "Total Rows",
+            "type": "integer"
+          },
+          "underwater_minutes_for_date": {
+            "title": "Underwater Minutes For Date",
+            "type": "integer"
+          },
+          "valid_for_date": {
+            "title": "Valid For Date",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "total_rows",
+          "valid_for_date",
+          "invalid",
+          "other_dates",
+          "bookings_for_date",
+          "guests_for_date",
+          "underwater_minutes_for_date"
+        ],
+        "title": "PreviewSummary",
+        "type": "object"
+      },
+      "Report": {
+        "properties": {
+          "dive_date": {
+            "format": "date",
+            "title": "Dive Date",
+            "type": "string"
+          },
+          "file_name": {
+            "title": "File Name",
+            "type": "string"
+          },
+          "formats": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Formats",
+            "type": "array"
+          },
+          "markdown": {
+            "title": "Markdown",
+            "type": "string"
+          },
+          "plan_id": {
+            "title": "Plan Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "plan_id",
+          "dive_date",
+          "file_name",
+          "markdown",
+          "formats"
+        ],
+        "title": "Report",
+        "type": "object"
+      },
+      "ReuseThresholds": {
+        "properties": {
+          "certified_guest_min_bar": {
+            "title": "Certified Guest Min Bar",
+            "type": "integer"
+          },
+          "dsd_2x20_min_bar": {
+            "title": "Dsd 2X20 Min Bar",
+            "type": "integer"
+          },
+          "instructor_min_bar": {
+            "title": "Instructor Min Bar",
+            "type": "integer"
+          },
+          "max_depth_m": {
+            "title": "Max Depth M",
+            "type": "integer"
+          },
+          "surface_reserve_bar": {
+            "title": "Surface Reserve Bar",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "dsd_2x20_min_bar",
+          "instructor_min_bar",
+          "certified_guest_min_bar",
+          "surface_reserve_bar",
+          "max_depth_m"
+        ],
+        "title": "ReuseThresholds",
+        "type": "object"
+      },
+      "RulesView": {
+        "description": "Read-only view of config/rules.toml. Rules are changed in that file, not through the API.",
+        "properties": {
+          "activities": {
+            "items": {
+              "$ref": "#/components/schemas/ActivityRule"
+            },
+            "title": "Activities",
+            "type": "array"
+          },
+          "boat_capacity_per_batch": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Boat Capacity Per Batch"
+          },
+          "dm_tail_fun_group_size": {
+            "title": "Dm Tail Fun Group Size",
+            "type": "integer"
+          },
+          "dm_tail_mode": {
+            "title": "Dm Tail Mode",
+            "type": "string"
+          },
+          "double_dive_min_gap_batches": {
+            "title": "Double Dive Min Gap Batches",
+            "type": "integer"
+          },
+          "max_batches": {
+            "title": "Max Batches",
+            "type": "integer"
+          },
+          "ow_preferred_batches": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Ow Preferred Batches",
+            "type": "array"
+          },
+          "sites": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Sites",
+            "type": "array"
+          },
+          "target_is_hard_cap": {
+            "title": "Target Is Hard Cap",
+            "type": "boolean"
+          },
+          "target_underwater_minutes": {
+            "title": "Target Underwater Minutes",
+            "type": "integer"
+          },
+          "unconfirmed": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Unconfirmed",
+            "type": "array"
+          }
+        },
+        "required": [
+          "max_batches",
+          "sites",
+          "ow_preferred_batches",
+          "double_dive_min_gap_batches",
+          "target_underwater_minutes",
+          "target_is_hard_cap",
+          "dm_tail_mode",
+          "dm_tail_fun_group_size",
+          "boat_capacity_per_batch",
+          "activities",
+          "unconfirmed"
+        ],
+        "title": "RulesView",
+        "type": "object"
+      },
+      "StaffAssignment": {
+        "properties": {
+          "batches": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Batches",
+            "type": "array"
+          },
+          "groups": {
+            "items": {
+              "$ref": "#/components/schemas/StaffGroupRef"
+            },
+            "title": "Groups",
+            "type": "array"
+          },
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "minutes_cap": {
+            "title": "Minutes Cap",
+            "type": "integer"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "role": {
+            "title": "Role",
+            "type": "string"
+          },
+          "role_confirmed": {
+            "title": "Role Confirmed",
+            "type": "boolean"
+          },
+          "underwater_minutes": {
+            "title": "Underwater Minutes",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "name",
+          "role",
+          "kind",
+          "role_confirmed",
+          "batches",
+          "underwater_minutes",
+          "minutes_cap",
+          "groups"
+        ],
+        "title": "StaffAssignment",
+        "type": "object"
+      },
+      "StaffCreate": {
+        "properties": {
+          "low_air_consumption": {
+            "default": false,
+            "title": "Low Air Consumption",
+            "type": "boolean"
+          },
+          "name": {
+            "maxLength": 60,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "role": {
+            "enum": [
+              "INSTRUCTOR",
+              "DIVEMASTER",
+              "FUN_DIVE_STAFF"
+            ],
+            "title": "Role",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "role"
+        ],
+        "title": "StaffCreate",
+        "type": "object"
+      },
+      "StaffGroupRef": {
+        "properties": {
+          "as_tail": {
+            "title": "As Tail",
+            "type": "boolean"
+          },
+          "group_id": {
+            "title": "Group Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "group_id",
+          "as_tail"
+        ],
+        "title": "StaffGroupRef",
+        "type": "object"
+      },
+      "StaffList": {
+        "properties": {
+          "additional": {
+            "items": {
+              "$ref": "#/components/schemas/StaffOut"
+            },
+            "title": "Additional",
+            "type": "array"
+          },
+          "regular": {
+            "items": {
+              "$ref": "#/components/schemas/StaffOut"
+            },
+            "title": "Regular",
+            "type": "array"
+          },
+          "roles": {
+            "items": {
+              "enum": [
+                "INSTRUCTOR",
+                "DIVEMASTER",
+                "FUN_DIVE_STAFF"
+              ],
+              "type": "string"
+            },
+            "title": "Roles",
+            "type": "array"
+          }
+        },
+        "required": [
+          "regular",
+          "additional",
+          "roles"
+        ],
+        "title": "StaffList",
+        "type": "object"
+      },
+      "StaffOut": {
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Id"
+          },
+          "kind": {
+            "enum": [
+              "regular",
+              "additional"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "low_air_consumption": {
+            "title": "Low Air Consumption",
+            "type": "boolean"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "role": {
+            "enum": [
+              "INSTRUCTOR",
+              "DIVEMASTER",
+              "FUN_DIVE_STAFF"
+            ],
+            "title": "Role",
+            "type": "string"
+          },
+          "role_confirmed": {
+            "title": "Role Confirmed",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "name",
+          "role",
+          "kind",
+          "role_confirmed",
+          "low_air_consumption"
+        ],
+        "title": "StaffOut",
+        "type": "object"
+      },
+      "Unscheduled": {
+        "properties": {
+          "activity_label": {
+            "title": "Activity Label",
+            "type": "string"
+          },
+          "group_id": {
+            "title": "Group Id",
+            "type": "string"
+          },
+          "guests": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Guests",
+            "type": "array"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "group_id",
+          "activity_label",
+          "guests",
+          "reason"
+        ],
+        "title": "Unscheduled",
+        "type": "object"
+      },
+      "Validation": {
+        "properties": {
+          "advisory_warnings": {
+            "title": "Advisory Warnings",
+            "type": "integer"
+          },
+          "checks": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationCheck"
+            },
+            "title": "Checks",
+            "type": "array"
+          },
+          "mandatory_failed": {
+            "title": "Mandatory Failed",
+            "type": "integer"
+          },
+          "mandatory_passed": {
+            "title": "Mandatory Passed",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "mandatory_passed",
+          "mandatory_failed",
+          "advisory_warnings",
+          "checks"
+        ],
+        "title": "Validation",
+        "type": "object"
+      },
+      "ValidationCheck": {
+        "properties": {
+          "level": {
+            "enum": [
+              "mandatory",
+              "advisory"
+            ],
+            "title": "Level",
+            "type": "string"
+          },
+          "passed": {
+            "title": "Passed",
+            "type": "boolean"
+          },
+          "problems": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Problems",
+            "type": "array"
+          },
+          "rule": {
+            "title": "Rule",
+            "type": "string"
+          },
+          "sop": {
+            "title": "Sop",
+            "type": "string"
+          }
+        },
+        "required": [
+          "rule",
+          "sop",
+          "level",
+          "passed",
+          "problems"
+        ],
+        "title": "ValidationCheck",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "title": "FlyingFish Daily Dive Planner API",
+    "version": "0.1.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/activities/catalogue": {
+      "get": {
+        "description": "Return the full FlyingFish activity catalogue.",
+        "operationId": "get_activity_catalogue_api_activities_catalogue_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActivityCatalogue"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Activity Catalogue",
+        "tags": [
+          "activities"
+        ]
+      }
+    },
+    "/api/bookings/preview": {
+      "post": {
+        "operationId": "preview_api_bookings_preview_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_preview_api_bookings_preview_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookingPreview"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Preview",
+        "tags": [
+          "bookings"
+        ]
+      }
+    },
+    "/api/health": {
+      "get": {
+        "operationId": "health_api_health_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Health",
+        "tags": [
+          "health"
+        ]
+      }
+    },
+    "/api/plans": {
+      "get": {
+        "operationId": "list_plans_api_plans_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 10,
+              "maximum": 50,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanList"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Plans",
+        "tags": [
+          "plans"
+        ]
+      }
+    },
+    "/api/plans/generate": {
+      "post": {
+        "operationId": "generate_api_plans_generate_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_generate_api_plans_generate_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Generate",
+        "tags": [
+          "plans"
+        ]
+      }
+    },
+    "/api/plans/{plan_id}": {
+      "get": {
+        "operationId": "get_plan_api_plans__plan_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "plan_id",
+            "required": true,
+            "schema": {
+              "title": "Plan Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Plan",
+        "tags": [
+          "plans"
+        ]
+      }
+    },
+    "/api/plans/{plan_id}/report": {
+      "get": {
+        "operationId": "get_report_api_plans__plan_id__report_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "plan_id",
+            "required": true,
+            "schema": {
+              "title": "Plan Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Report"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Report",
+        "tags": [
+          "plans"
+        ]
+      }
+    },
+    "/api/settings": {
+      "get": {
+        "operationId": "get_settings_api_settings_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RulesView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Settings",
+        "tags": [
+          "settings"
+        ]
+      }
+    },
+    "/api/staff": {
+      "get": {
+        "operationId": "list_staff_api_staff_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StaffList"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "List Staff",
+        "tags": [
+          "staff"
+        ]
+      },
+      "post": {
+        "operationId": "add_staff_api_staff_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StaffCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StaffOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Add Staff",
+        "tags": [
+          "staff"
+        ]
+      }
+    },
+    "/api/staff/{staff_id}": {
+      "delete": {
+        "operationId": "remove_staff_api_staff__staff_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "staff_id",
+            "required": true,
+            "schema": {
+              "title": "Staff Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Remove Staff",
+        "tags": [
+          "staff"
+        ]
+      }
+    }
+  }
+}

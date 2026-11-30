@@ -3,6 +3,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 DEFAULT_RULES = Path(__file__).resolve().parent.parent / "config" / "rules.toml"
+DEFAULT_ACTIVITIES = Path(__file__).resolve().parent.parent / "config" / "activities.json"
 
 INSTRUCTOR = "INSTRUCTOR"
 DIVEMASTER = "DIVEMASTER"
@@ -76,8 +77,10 @@ class RulesError(ValueError):
     pass
 
 
-def load_rules(path: Path = DEFAULT_RULES) -> Rules:
+def load_rules(path: Path = DEFAULT_RULES, activities_path: Path = DEFAULT_ACTIVITIES) -> Rules:
     raw = tomllib.loads(Path(path).read_text())
+
+    # Load base activities from TOML
     activities = {}
     for code, spec in raw["activities"].items():
         activities[code] = Activity(
@@ -95,6 +98,31 @@ def load_rules(path: Path = DEFAULT_RULES) -> Rules:
             dm_tail_applies=spec["dm_tail_applies"],
             one_cylinder_for_all_dives=spec["one_cylinder_for_all_dives"],
         )
+
+    # Merge extended activities from JSON catalogue
+    if activities_path.exists():
+        import json
+        from planner.activities import get_activities_for_planner, load_activity_configs
+        activity_configs = load_activity_configs(activities_path)
+        extended_activities = get_activities_for_planner(activity_configs)
+        for code, spec in extended_activities.items():
+            if code not in activities:  # Don't override core TOML activities
+                activities[code] = Activity(
+                    code=code,
+                    label=spec["label"],
+                    allowed_dives=tuple(spec["allowed_dives"]),
+                    dives=spec["dives"],
+                    minutes_per_dive=spec["minutes_per_dive"],
+                    duration_confirmed=spec["duration_confirmed"],
+                    leader_roles=tuple(spec["leader_roles"]),
+                    max_divers_per_leader=spec["max_divers_per_leader"],
+                    certified=spec["certified"],
+                    dsd=spec["dsd"],
+                    dedicated_gear=spec["dedicated_gear"],
+                    dm_tail_applies=spec["dm_tail_applies"],
+                    one_cylinder_for_all_dives=spec["one_cylinder_for_all_dives"],
+                )
+
     staff = tuple(StaffSpec(**s) for s in raw.get("staff", []))
     b, sup, w, c = raw["batches"], raw["supervision"], raw["workload"], raw["cylinders"]
     rules = Rules(
@@ -138,3 +166,12 @@ def _check(rules: Rules) -> None:
             raise RulesError(f"Activity {a.code} default dives {a.dives} is not in allowed_dives {a.allowed_dives}.")
         if any(d > 2 for d in a.allowed_dives):
             raise RulesError(f"Activity {a.code} allows more than 2 dives, which the Site A to Site B rule cannot schedule.")
+
+
+def load_activity_catalogue(path: Path = DEFAULT_ACTIVITIES) -> dict:
+    """Load the full activity catalogue for API exposure."""
+    import json
+    if not path.exists():
+        return {"version": "1.0", "activities": [], "categories": []}
+    raw = json.loads(Path(path).read_text())
+    return raw

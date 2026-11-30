@@ -2,7 +2,7 @@ from collections import Counter
 
 from planner.bookings import Booking
 from planner.logistics import Logistics
-from planner.rules import DIVEMASTER, FUN_DIVE_STAFF, INSTRUCTOR
+from planner.rules import DIVEMASTER, FUN_DIVE_STAFF, INSTRUCTOR, Rules
 from planner.scheduler import Plan
 from planner.staff import ADDITIONAL, FREELANCER, REGULAR
 from planner.validator import MANDATORY, Check, mandatory_passed
@@ -20,6 +20,11 @@ SAFETY_CHECKLIST = [
     "Surface support during Batches 3 and 4 washes, disinfects and hangs unused gear sets so wrap-up takes under 30 minutes.",
     "Any exception to these rules needs sign-off from the Operations Lead before splash.",
 ]
+
+
+def safety_checklist(rules: Rules) -> list[str]:
+    return [item.format(max_depth=rules.max_depth_m, reserve=rules.surface_reserve_bar, spares=rules.emergency_spares)
+            for item in SAFETY_CHECKLIST]
 
 
 def render(plan: Plan, bookings: list[Booking], logistics: Logistics, checks: list[Check],
@@ -127,9 +132,8 @@ def render(plan: Plan, bookings: list[Booking], logistics: Logistics, checks: li
 
     w("## Safety checklist")
     w("")
-    for item in SAFETY_CHECKLIST:
-        w("- [ ] " + item.format(max_depth=rules.max_depth_m, reserve=rules.surface_reserve_bar,
-                                 spares=rules.emergency_spares))
+    for item in safety_checklist(rules):
+        w("- [ ] " + item)
     w("")
 
     w("## SOP compliance")

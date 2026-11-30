@@ -1,0 +1,313 @@
+{
+  "id": "75032428255e436cb4d8ecb3ee9eb172",
+  "created_at": "2026-11-30T16:44:59.323209Z",
+  "dive_date": "2026-11-30",
+  "source": "upload",
+  "source_name": "bookings.csv",
+  "approved": false,
+  "summary": {
+    "total_bookings": 4,
+    "total_guests": 7,
+    "total_underwater_minutes": 480,
+    "batches_used": 0,
+    "max_batches": 4,
+    "instructors_required": 0,
+    "divemasters_required": 0,
+    "fun_dive_staff_required": 0,
+    "freelancers_required": 0,
+    "freelance_instructors": 0,
+    "freelance_divemasters": 0,
+    "guests_not_scheduled": 7
+  },
+  "activities": [
+    {
+      "activity_code": "DSD_1x40",
+      "activity_label": "Discover Scuba, 1 x 40 min",
+      "guests": 1,
+      "dives": 1,
+      "minutes_per_dive": 40,
+      "duration_confirmed": true,
+      "guest_minutes": 40
+    },
+    {
+      "activity_code": "DSD_2x20",
+      "activity_label": "Discover Scuba, 2 x 20 min",
+      "guests": 1,
+      "dives": 2,
+      "minutes_per_dive": 20,
+      "duration_confirmed": true,
+      "guest_minutes": 40
+    },
+    {
+      "activity_code": "FUN",
+      "activity_label": "Fun Dive",
+      "guests": 3,
+      "dives": 2,
+      "minutes_per_dive": 40,
+      "duration_confirmed": true,
+      "guest_minutes": 240
+    },
+    {
+      "activity_code": "OW",
+      "activity_label": "Open Water course",
+      "guests": 2,
+      "dives": 2,
+      "minutes_per_dive": 40,
+      "duration_confirmed": true,
+      "guest_minutes": 160
+    }
+  ],
+  "batches": [
+    {
+      "number": 1,
+      "site": "Site A",
+      "groups": [],
+      "guest_count": 0,
+      "staff_in_water": 0
+    },
+    {
+      "number": 2,
+      "site": "Site A",
+      "groups": [],
+      "guest_count": 0,
+      "staff_in_water": 0
+    },
+    {
+      "number": 3,
+      "site": "Site B",
+      "groups": [],
+      "guest_count": 0,
+      "staff_in_water": 0
+    },
+    {
+      "number": 4,
+      "site": "Site B",
+      "groups": [],
+      "guest_count": 0,
+      "staff_in_water": 0
+    }
+  ],
+  "unscheduled": [
+    {
+      "group_id": "OW-1",
+      "activity_label": "Open Water course",
+      "guests": [
+        "Priya Sharma",
+        "Rahul Sharma"
+      ],
+      "reason": "80 underwater minutes exceed the 30-minute target for a single staff member."
+    },
+    {
+      "group_id": "DSD_2x20-1",
+      "activity_label": "Discover Scuba, 2 x 20 min",
+      "guests": [
+        "Liam O'Connor"
+      ],
+      "reason": "40 underwater minutes exceed the 30-minute target for a single staff member."
+    },
+    {
+      "group_id": "FUN-1",
+      "activity_label": "Fun Dive",
+      "guests": [
+        "Arjun Mehta",
+        "Kavya Mehta",
+        "Tom Becker"
+      ],
+      "reason": "80 underwater minutes exceed the 30-minute target for a single staff member."
+    },
+    {
+      "group_id": "DSD_1x40-1",
+      "activity_label": "Discover Scuba, 1 x 40 min",
+      "guests": [
+        "Sneha Iyer"
+      ],
+      "reason": "40 underwater minutes exceed the 30-minute target for a single staff member."
+    }
+  ],
+  "staff": [
+    {
+      "name": "Jake",
+      "role": "INSTRUCTOR",
+      "kind": "regular",
+      "role_confirmed": true,
+      "batches": [],
+      "underwater_minutes": 0,
+      "minutes_cap": 30,
+      "groups": []
+    },
+    {
+      "name": "Parv",
+      "role": "INSTRUCTOR",
+      "kind": "regular",
+      "role_confirmed": true,
+      "batches": [],
+      "underwater_minutes": 0,
+      "minutes_cap": 30,
+      "groups": []
+    }
+  ],
+  "validation": {
+    "mandatory_passed": false,
+    "mandatory_failed": 1,
+    "advisory_warnings": 0,
+    "checks": [
+      {
+        "rule": "Every booked guest is scheduled for all booked dives",
+        "sop": "SOP 1-2",
+        "level": "mandatory",
+        "passed": false,
+        "problems": [
+          "Priya Sharma is booked for 2 dive(s) but scheduled for 0.",
+          "Rahul Sharma is booked for 2 dive(s) but scheduled for 0.",
+          "Arjun Mehta is booked for 2 dive(s) but scheduled for 0.",
+          "Kavya Mehta is booked for 2 dive(s) but scheduled for 0.",
+          "Tom Becker is booked for 2 dive(s) but scheduled for 0.",
+          "Sneha Iyer is booked for 1 dive(s) but scheduled for 0.",
+          "Liam O'Connor is booked for 2 dive(s) but scheduled for 0.",
+          "Group OW-1 could not be scheduled: 80 underwater minutes exceed the 30-minute target for a single staff member.",
+          "Group DSD_2x20-1 could not be scheduled: 40 underwater minutes exceed the 30-minute target for a single staff member.",
+          "Group FUN-1 could not be scheduled: 80 underwater minutes exceed the 30-minute target for a single staff member.",
+          "Group DSD_1x40-1 could not be scheduled: 40 underwater minutes exceed the 30-minute target for a single staff member."
+        ]
+      },
+      {
+        "rule": "No more than 4 batches",
+        "sop": "SOP 2 Four-Batch Daily Cap",
+        "level": "mandatory",
+        "passed": true,
+        "problems": []
+      },
+      {
+        "rule": "All Site A batches finish before any Site B batch",
+        "sop": "SOP 2 Sequential Site Flow",
+        "level": "mandatory",
+        "passed": true,
+        "problems": []
+      },
+      {
+        "rule": "Double-dive guests do Dive 1 at Site A and Dive 2 at Site B",
+        "sop": "SOP 2 Mandatory Site Switch",
+        "level": "mandatory",
+        "passed": true,
+        "problems": []
+      },
+      {
+        "rule": "At least 1 full batch out of the water between a guest's dives",
+        "sop": "SOP 2 No Back-to-Back Double Dives",
+        "level": "mandatory",
+        "passed": true,
+        "problems": []
+      },
+      {
+        "rule": "OW and Fun Dive groups are at most 1:3",
+        "sop": "SOP 1 Strict Supervision Ratios",
+        "level": "mandatory",
+        "passed": true,
+        "problems": []
+      },
+      {
+        "rule": "DSD guests are strictly 1:1 underwater",
+        "sop": "SOP 1 Strict Supervision Ratios",
+        "level": "mandatory",
+        "passed": true,
+        "problems": []
+      },
+      {
+        "rule": "Each staff member is with only one group per batch",
+        "sop": "SOP 1 ratios",
+        "level": "mandatory",
+        "passed": true,
+        "problems": []
+      },
+      {
+        "rule": "Only instructors lead OW and DSD; tails are Divemasters or Fun Dive staff",
+        "sop": "SOP 1 Role Boundaries",
+        "level": "mandatory",
+        "passed": true,
+        "problems": []
+      },
+      {
+        "rule": "Multi-dive guests keep the same instructor for all dives",
+        "sop": "SOP 1 Instructor Continuity",
+        "level": "mandatory",
+        "passed": true,
+        "problems": []
+      },
+      {
+        "rule": "Groups of 3 Fun Divers have a Divemaster tail",
+        "sop": "SOP 1 ratios, SOP 6",
+        "level": "mandatory",
+        "passed": true,
+        "problems": []
+      },
+      {
+        "rule": "Instructors get a one-batch surface break between OW dives and DSDs",
+        "sop": "SOP 1 Mandatory Instructor Breaks",
+        "level": "mandatory",
+        "passed": true,
+        "problems": []
+      },
+      {
+        "rule": "Underwater minutes per staff member within the 30-minute target",
+        "sop": "SOP 1 Workload Parity",
+        "level": "mandatory",
+        "passed": true,
+        "problems": []
+      },
+      {
+        "rule": "Guests and in-water staff per batch fit the boat",
+        "sop": "Not in SOP (CEO to confirm)",
+        "level": "advisory",
+        "passed": true,
+        "problems": []
+      },
+      {
+        "rule": "OW course dives in batches 1 and 3",
+        "sop": "SOP 2 Course Priority",
+        "level": "mandatory",
+        "passed": true,
+        "problems": []
+      }
+    ]
+  },
+  "logistics": {
+    "batches": [],
+    "guest_cylinders": 0,
+    "staff_cylinders": 0,
+    "routine_cylinders": 0,
+    "emergency_spares": 3,
+    "full_cylinders_needed": 3,
+    "contingency_cylinders": 0,
+    "possible_savings": [],
+    "reuse_thresholds": {
+      "dsd_2x20_min_bar": 110,
+      "instructor_min_bar": 120,
+      "certified_guest_min_bar": 130,
+      "surface_reserve_bar": 50,
+      "max_depth_m": 10
+    },
+    "dedicated_gear_sets": [],
+    "dsd_shared_pool_size": 0,
+    "dsd_sanitisations": 0,
+    "self_geared": [],
+    "spare_weight_belts": 0
+  },
+  "safety_checklist": [
+    "Environmental go/no-go (swell, current, visibility, boat traffic) before Batch 1 and again before moving to Site B. Suspend DSDs if surface chop prevents calm shallow-water acclimation.",
+    "Cap profiles at 10 m unless a course standard requires deeper. Every diver and instructor surfaces with at least 50 bar.",
+    "DSD skill gate in standing-depth water before every DSD tour: regulator recovery, regulator clearing, mask clearing.",
+    "Physical BWRAF buddy check (BCD, Weights, Releases, Air, Final check) before every splash.",
+    "Oxygen kit, first-aid kit, SMB and recall device staged at the entry point or boat deck.",
+    "Physical headcount logged before entry and immediately on exit, every batch.",
+    "Two separated cylinder zones, Full (Ready) and Empty (Expended), with 3 emergency spares that never go to a routine batch.",
+    "Sanitise every shared DSD regulator and mask (strip, fresh-water rinse, sanitise mouthpiece) before it goes to a new guest.",
+    "Inspect self-geared guests' BCDs, regulators and computers before Batch 1 load-out.",
+    "Surface support during Batches 3 and 4 washes, disinfects and hangs unused gear sets so wrap-up takes under 30 minutes.",
+    "Any exception to these rules needs sign-off from the Operations Lead before splash."
+  ],
+  "booking_problems": [],
+  "unconfirmed": [],
+  "report_formats": [
+    "markdown"
+  ]
+}

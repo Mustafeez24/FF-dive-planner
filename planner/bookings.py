@@ -24,6 +24,8 @@ class Booking:
     experience: str = ""
     rental_gear: bool = False
     self_geared: bool = False
+    email: str = ""
+    phone: str = ""
 
     @property
     def underwater_minutes(self) -> int:
@@ -38,6 +40,7 @@ class Booking:
 class ImportResult:
     bookings: list[Booking] = field(default_factory=list)
     problems: list[str] = field(default_factory=list)
+    line_problems: dict[int, list[str]] = field(default_factory=dict)
 
 
 def load_bookings(path: Path, rules: Rules, for_date: date) -> ImportResult:
@@ -50,15 +53,17 @@ def load_bookings(path: Path, rules: Rules, for_date: date) -> ImportResult:
             return result
         seen_ids: set[str] = set()
         for line_no, row in enumerate(reader, start=2):
+            before = len(result.problems)
             booking = _parse_row(row, line_no, rules, result.problems)
-            if booking is None or booking.dive_date != for_date:
-                continue
-            key = f"{booking.booking_id}|{booking.guest_name.lower()}"
-            if key in seen_ids:
-                result.problems.append(f"Line {line_no}: guest '{booking.guest_name}' appears twice in booking {booking.booking_id}.")
-                continue
-            seen_ids.add(key)
-            result.bookings.append(booking)
+            if booking is not None and booking.dive_date == for_date:
+                key = f"{booking.booking_id}|{booking.guest_name.lower()}"
+                if key in seen_ids:
+                    result.problems.append(f"Line {line_no}: guest '{booking.guest_name}' appears twice in booking {booking.booking_id}.")
+                else:
+                    seen_ids.add(key)
+                    result.bookings.append(booking)
+            if len(result.problems) > before:
+                result.line_problems[line_no] = result.problems[before:]
     return result
 
 
@@ -111,4 +116,6 @@ def _parse_row(row: dict, line_no: int, rules: Rules, problems: list[str]) -> Bo
         experience=cell("experience").lower(),
         rental_gear=cell("rental_gear").lower() in TRUE_VALUES,
         self_geared=cell("self_geared").lower() in TRUE_VALUES,
+        email=cell("email").lower(),
+        phone="".join(ch for ch in cell("phone") if ch.isdigit()),
     )

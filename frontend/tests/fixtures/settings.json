@@ -1,0 +1,68 @@
+{
+  "max_batches": 4,
+  "sites": [
+    "Site A",
+    "Site A",
+    "Site B",
+    "Site B"
+  ],
+  "ow_preferred_batches": [
+    1,
+    3
+  ],
+  "double_dive_min_gap_batches": 1,
+  "target_underwater_minutes": 120,
+  "target_is_hard_cap": true,
+  "dm_tail_mode": "always",
+  "dm_tail_fun_group_size": 3,
+  "boat_capacity_per_batch": null,
+  "activities": [
+    {
+      "code": "OW",
+      "label": "Open Water course",
+      "dives": 2,
+      "minutes_per_dive": 40,
+      "max_divers_per_leader": 3,
+      "duration_confirmed": true,
+      "leader_roles": [
+        "INSTRUCTOR"
+      ]
+    },
+    {
+      "code": "FUN",
+      "label": "Fun Dive",
+      "dives": 2,
+      "minutes_per_dive": 40,
+      "max_divers_per_leader": 3,
+      "duration_confirmed": true,
+      "leader_roles": [
+        "INSTRUCTOR",
+        "DIVEMASTER",
+        "FUN_DIVE_STAFF"
+      ]
+    },
+    {
+      "code": "DSD_1x40",
+      "label": "Discover Scuba, 1 x 40 min",
+      "dives": 1,
+      "minutes_per_dive": 40,
+      "max_divers_per_leader": 1,
+      "duration_confirmed": true,
+      "leader_roles": [
+        "INSTRUCTOR"
+      ]
+    },
+    {
+      "code": "DSD_2x20",
+      "label": "Discover Scuba, 2 x 20 min",
+      "dives": 2,
+      "minutes_per_dive": 20,
+      "max_divers_per_leader": 1,
+      "duration_confirmed": true,
+      "leader_roles": [
+        "INSTRUCTOR"
+      ]
+    }
+  ],
+  "unconfirmed": []
+}

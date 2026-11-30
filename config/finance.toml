@@ -1,0 +1,25 @@
+[gst]
+rate_percent = "18"                        # confirmed by CEO: 18% on every activity
+amounts_include_gst = false                # confirmed by CEO: booking amounts are before GST
+
+[razorpay]
+# Column names and amount unit follow Razorpay's standard payments report.
+# Set columns_confirmed = true once checked against a real FlyingFish export.
+columns_confirmed = false
+amount_unit = "rupees"                     # "rupees" or "paise"
+collected_statuses = ["captured"]
+pending_statuses = ["created", "authorized"]
+failed_statuses = ["failed"]
+refunded_statuses = ["refunded"]
+
+[razorpay.columns]
+id = "id"
+amount = "amount"
+status = "status"
+amount_refunded = "amount_refunded"
+email = "email"
+contact = "contact"
+notes = "notes"
+description = "description"
+order_receipt = "order_receipt"
+created_at = "created_at"

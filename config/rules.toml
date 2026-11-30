@@ -1,6 +1,6 @@
 # FlyingFish dive operations rules, taken from "Dive Operations Standard Operating Procedures" (3 pages).
-# Section numbers refer to that SOP. Anything the SOP does not state is marked confirmed = false
-# and is printed at the top of every generated plan until the CEO confirms it.
+# Section numbers refer to that SOP. Points the SOP left open were confirmed by the CEO and are
+# recorded under [[assumptions]]; any entry set to confirmed = false is printed at the top of every plan.
 
 [batches]
 max_batches = 4                            # SOP 2 Four-Batch Daily Cap
@@ -9,25 +9,25 @@ max_batches = 4                            # SOP 2 Four-Batch Daily Cap
 site_a_batches = 2
 double_dive_min_gap_batches = 1            # SOP 2 No Back-to-Back Double Dives, SOP 6
 ow_preferred_batches = [1, 3]              # SOP 2 Course Priority
-boat_capacity_per_batch = 0                # not in SOP; 0 = not enforced
+boat_capacity_per_batch = 0                # confirmed by CEO: no limit; set a number to enforce one
 
 [supervision]
 dm_tail_fun_group_size = 3                 # SOP 1 Strict Supervision Ratios, SOP 6
 # "always": every group of 3 Fun Divers gets a tail (SOP 6 table).
 # "conditional": only mixed experience or rental gear (SOP 1 wording).
-dm_tail_mode = "always"
+dm_tail_mode = "always"                    # confirmed by CEO
 tail_roles = ["DIVEMASTER", "FUN_DIVE_STAFF"]   # SOP 1 Role Boundaries
 
 [breaks]
-ow_instructor_break_batches_before_dsd = 1      # SOP 1 Mandatory Instructor Breaks
+ow_instructor_break_batches_before_dsd = 1      # SOP 1; CEO confirmed: no DSD right after any OW batch
 
 [workload]
 target_underwater_minutes = 120            # SOP 1 Workload Parity
-treat_target_as_cap = true                 # SOP says "target"; cap use is unconfirmed
-applies_to_dive_staff = true               # SOP says "per instructor"; DM use is unconfirmed
+treat_target_as_cap = true                 # confirmed by CEO: hard daily cap
+applies_to_dive_staff = true               # confirmed by CEO: Divemasters included
 
 [grouping]
-ow_group_by_course_day = true              # not in SOP; keeps OW day-1 and day-2 students apart
+ow_group_by_course_day = true              # confirmed by CEO: OW course days never share a group
 
 [cylinders]
 max_depth_m = 10                           # SOP 3 10m Profile
@@ -37,17 +37,17 @@ instructor_reuse_min_bar = 120             # SOP 3 Instructor Cylinders
 certified_guest_reuse_min_bar = 130        # SOP 3 Multi-Dive Certified Guests
 emergency_spares = 3                       # SOP 3 Rack Segregation, SOP 6
 
-# Regular staff. The SOP does not name staff; roles below are not yet confirmed by the CEO.
+# Regular staff, confirmed by the CEO: Parv and Jake, both Instructors, available for all 4 batches.
 [[staff]]
-name = "Abhinav"
+name = "Parv"
 role = "INSTRUCTOR"
-role_confirmed = false
+role_confirmed = true
 low_air_consumption = false
 
 [[staff]]
 name = "Jake"
 role = "INSTRUCTOR"
-role_confirmed = false
+role_confirmed = true
 low_air_consumption = false
 
 # leader_roles: who may lead the group (SOP 1 Role Boundaries).
@@ -56,8 +56,8 @@ low_air_consumption = false
 label = "Open Water course"
 allowed_dives = [1, 2]
 dives = 2
-minutes_per_dive = 45
-duration_confirmed = false
+minutes_per_dive = 40
+duration_confirmed = true
 leader_roles = ["INSTRUCTOR"]
 max_divers_per_leader = 3
 certified = false
@@ -70,8 +70,8 @@ one_cylinder_for_all_dives = false
 label = "Fun Dive"
 allowed_dives = [1, 2]
 dives = 2
-minutes_per_dive = 45
-duration_confirmed = false
+minutes_per_dive = 40
+duration_confirmed = true
 leader_roles = ["INSTRUCTOR", "DIVEMASTER", "FUN_DIVE_STAFF"]
 max_divers_per_leader = 3
 certified = true
@@ -109,33 +109,33 @@ dm_tail_applies = false
 one_cylinder_for_all_dives = true          # SOP 3: 1 cylinder across both dives if >110 bar
 
 [[assumptions]]
-text = "OW and Fun Dive duration per dive (45 min used). The SOP only implies 40-minute dives for certified guests in its cylinder rules."
-confirmed = false
+text = "OW and Fun Dives are 40 minutes per dive."
+confirmed = true
 
 [[assumptions]]
-text = "Abhinav and Jake are both Instructors, available for all 4 batches."
-confirmed = false
+text = "Parv and Jake are both Instructors, available for all 4 batches."
+confirmed = true
 
 [[assumptions]]
 text = "Divemaster tail is added to every group of 3 Fun Divers (SOP 6 table), not only mixed-experience or rental-gear groups (SOP 1)."
-confirmed = false
+confirmed = true
 
 [[assumptions]]
-text = "The 120 underwater minutes target is treated as a daily cap for every in-water staff member, Divemasters included."
-confirmed = false
+text = "The 120 underwater minutes target is a hard daily cap for every in-water staff member, Divemasters included."
+confirmed = true
 
 [[assumptions]]
 text = "An instructor never takes a DSD in the batch right after any of their OW batches (strict reading of SOP 1 Mandatory Instructor Breaks)."
-confirmed = false
+confirmed = true
 
 [[assumptions]]
 text = "OW students on different course days, and OW students and Fun Divers, are not mixed in one group."
-confirmed = false
+confirmed = true
 
 [[assumptions]]
-text = "Boat capacity per batch is unknown and not enforced."
-confirmed = false
+text = "Boat capacity per batch is not a constraint and is not enforced."
+confirmed = true
 
 [[assumptions]]
-text = "Freelancers are added as needed; freelancer selection rules are not yet defined."
-confirmed = false
+text = "The plan reports how many freelancers of each role are needed; the CEO chooses the people."
+confirmed = true

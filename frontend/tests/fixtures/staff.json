@@ -1,0 +1,35 @@
+{
+  "regular": [
+    {
+      "id": null,
+      "name": "Parv",
+      "role": "INSTRUCTOR",
+      "kind": "regular",
+      "role_confirmed": true,
+      "low_air_consumption": false
+    },
+    {
+      "id": null,
+      "name": "Jake",
+      "role": "INSTRUCTOR",
+      "kind": "regular",
+      "role_confirmed": true,
+      "low_air_consumption": false
+    }
+  ],
+  "additional": [
+    {
+      "id": "7bf797b70df74dd791bccc2e0fb325c1",
+      "name": "Mira Das",
+      "role": "DIVEMASTER",
+      "kind": "additional",
+      "role_confirmed": true,
+      "low_air_consumption": false
+    }
+  ],
+  "roles": [
+    "INSTRUCTOR",
+    "DIVEMASTER",
+    "FUN_DIVE_STAFF"
+  ]
+}

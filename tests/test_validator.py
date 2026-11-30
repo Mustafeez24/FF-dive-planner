@@ -2,6 +2,7 @@ import unittest
 
 from planner.rules import DIVEMASTER, INSTRUCTOR
 from planner.scheduler import Assignment
+from planner.staff import REGULAR, StaffMember
 from planner.validator import validate
 from tests.helpers import many, plan_for, staff
 
@@ -27,7 +28,9 @@ class ValidatorTest(unittest.TestCase):
         return next(a for a in self.plan.assignments if a.unit.activity.code == code)
 
     def test_should_fail_back_to_back_double_dives(self):
-        self.assignment("DSD_2x20").batches = (2, 3)
+        dsd = self.assignment("DSD_2x20")
+        self.plan.staff["Solo"] = StaffMember("Solo", INSTRUCTOR, REGULAR)
+        dsd.leader, dsd.batches = "Solo", (2, 3)
         self.assertEqual(failed_rules(self.plan, self.bookings), {"SOP 2 No Back-to-Back Double Dives"})
 
     def test_should_fail_two_dives_at_the_same_site(self):

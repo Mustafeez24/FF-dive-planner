@@ -28,19 +28,20 @@ class BookingImportTest(unittest.TestCase):
         self.assertEqual(result.problems, [])
         self.assertEqual(s.total_guests, 10)
         self.assertEqual(s.guests_by_activity, {"OW": 3, "FUN": 3, "DSD_1x40": 2, "DSD_2x20": 2})
-        # OW 3x90 + FUN 2x90 + 45 + DSD1x40 2x40 + DSD2x20 2x40
-        self.assertEqual(s.total_underwater_minutes, 270 + 225 + 80 + 80)
-        self.assertNotIn("Tom Becker", s.multi_dive_guests)
-        self.assertIn("Vikram Rao", s.multi_dive_guests)
+        # OW 3x80 + FUN 2x80 + 40 + DSD1x40 2x40 + DSD2x20 2x40
+        self.assertEqual(s.total_underwater_minutes, 240 + 200 + 80 + 80)
+        self.assertNotIn("Test Guest 06", s.multi_dive_guests)
+        self.assertIn("Test Guest 08", s.multi_dive_guests)
         self.assertEqual(s.total_booking_value, Decimal("90500"))
-        self.assertEqual(s.bookings_without_amount, ["Liam O'Connor"])
+        self.assertEqual(s.bookings_without_amount, ["Test Guest 10"])
 
     def test_should_report_unknown_activity_and_bad_date(self):
-        result = self.load_csv("B1,Ana,2026-11-30,SNORKEL,,,,,\nB2,Ben,30/11/2026,FUN,,,,,\n")
+        result = self.load_csv("B1,Ana,2026-11-30,UNKNOWN_ACTIVITY,,,,,\nB2,Ben,30/11/2026,FUN,,,,,\n")
 
         self.assertEqual(result.bookings, [])
         self.assertEqual(len(result.problems), 2)
-        self.assertIn("SNORKEL", result.problems[0])
+        self.assertEqual(sorted(result.line_problems), [2, 3])
+        self.assertIn("UNKNOWN_ACTIVITY", result.problems[0])
         self.assertIn("30/11/2026", result.problems[1])
 
     def test_should_reject_duplicate_guest_in_same_booking(self):

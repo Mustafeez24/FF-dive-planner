@@ -22,7 +22,7 @@ class SchedulerTest(unittest.TestCase):
         plan = plan_for(bookings, r)
 
         self.assertEqual(failures(plan, bookings), [])
-        self.assertEqual(len(plan.freelancers()), 3)
+        self.assertEqual(len(plan.freelancers()), 2)
 
     def test_should_pass_every_mandatory_check_for_random_days(self):
         codes = ["OW", "FUN", "DSD_1x40", "DSD_2x20"]
