@@ -134,6 +134,7 @@ export function ManualActivityEntry({ manualEntries = [], disabled = false }: { 
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [rows, setRows] = useState<ManualEntryRow[]>(() => manualEntries.length > 0 ? manualEntries : [{ id: "1", activityCode: "", guestCount: 1 }]);
   const [showUnconfiguredWarning, setShowUnconfiguredWarning] = useState(false);
+  const [saved, setSaved] = useState(false);
   const nextId = useRef(manualEntries.length > 0 ? Math.max(...manualEntries.map(m => parseInt(m.id))) + 1 : 2);
 
   const activities = useMemo(
@@ -162,22 +163,26 @@ export function ManualActivityEntry({ manualEntries = [], disabled = false }: { 
 
   function addRow() {
     if (disabled) return;
+    setSaved(false);
     setRows((current) => [...current, { id: String(nextId.current++), activityCode: "", guestCount: 1 }]);
   }
 
   function removeRow(id: string) {
     if (disabled) return;
+    setSaved(false);
     if (rows.length <= 1) return;
     setRows((current) => current.filter((r) => r.id !== id));
   }
 
   function updateRow(id: string, field: keyof ManualEntryRow, value: string | number) {
     if (disabled) return;
+    setSaved(false);
     setRows((current) => current.map((r) => (r.id === id ? { ...r, [field]: value } : r)));
   }
 
   function handleCourseDayChange(id: string, day: number) {
     if (disabled) return;
+    setSaved(false);
     setRows((current) => current.map((r) => (r.id === id ? { ...r, courseDay: day } : r)));
   }
 
@@ -187,6 +192,7 @@ export function ManualActivityEntry({ manualEntries = [], disabled = false }: { 
     if (validRows.length === 0) return;
     setManualEntries(validRows);
     setShowUnconfiguredWarning(hasUnconfigured);
+    setSaved(true);
   }
 
   function clearEntries() {
@@ -194,6 +200,7 @@ export function ManualActivityEntry({ manualEntries = [], disabled = false }: { 
     setRows([{ id: "1", activityCode: "", guestCount: 1 }]);
     setManualEntries([]);
     setShowUnconfiguredWarning(false);
+    setSaved(false);
   }
 
   if (catalogue.loading) {
@@ -295,6 +302,8 @@ export function ManualActivityEntry({ manualEntries = [], disabled = false }: { 
             </Alert>
           </div>
         )}
+
+        {saved && <Alert tone="success" title="Entries saved">Your {rows.filter((r) => r.activityCode && r.guestCount > 0).length} activity entry/entries have been saved for plan generation.</Alert>}
 
         <div className="mt-4 flex flex-wrap gap-3">
           <Button onClick={saveEntries} disabled={disabled || rows.every((r) => !r.activityCode || r.guestCount === 0)}>
