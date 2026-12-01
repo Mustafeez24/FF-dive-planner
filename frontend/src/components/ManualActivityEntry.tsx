@@ -60,7 +60,7 @@ function ManualActivityRow({
         <select
           value={row.activityCode}
           onChange={(e) => onUpdate(row.id, "activityCode", e.target.value)}
-          disabled={disabled || !activity}
+          disabled={disabled}
           className="w-full rounded-lg border border-line bg-white px-3 py-2 text-sm disabled:opacity-50 disabled:cursor-not-allowed"
         >
           <option value="">Select activity</option>
